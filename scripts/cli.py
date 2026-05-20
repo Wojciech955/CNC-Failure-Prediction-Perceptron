@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import sys
 from pathlib import Path
-import numpy as np
 
 # Ensure `src` is on sys.path so imports like `pm_cnc` work when running scripts directly
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,9 +12,9 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from pm_cnc.data.loader import DataLoader
-from pm_cnc.model.mlp import MLP
-from pm_cnc.training.trainer import Trainer
+from pm_cnc.data.loader import DataLoader  # noqa: E402
+from pm_cnc.model.mlp import MLP  # noqa: E402
+from pm_cnc.training.trainer import Trainer  # noqa: E402
 
 
 def cmd_train(args: argparse.Namespace) -> int:

@@ -9,7 +9,6 @@ import argparse
 import numpy as np
 import pandas as pd
 from pathlib import Path
-import sys
 
 
 def generate(n: int = 1000, features: int = 10, seed: int = 0):

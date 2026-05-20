@@ -15,7 +15,7 @@ def test_runner_fit_eval():
 
     model = MLP([4, 8, 1])
     runner = Runner(model)
-    hist = runner.fit((X_train, y_train), (X_val, y_val), epochs=2, batch_size=32, lr=1e-2)
+    runner.fit((X_train, y_train), (X_val, y_val), epochs=2, batch_size=32, lr=1e-2)
     res = runner.evaluate(X_test, y_test)
     assert "accuracy" in res
     assert isinstance(res["accuracy"], float)

@@ -6,8 +6,6 @@ import argparse
 import json
 from pathlib import Path
 
-import numpy as np
-import pandas as pd
 
 from pm_cnc.data.loader import DataLoader
 from pm_cnc.data.preprocessing import StandardScaler
