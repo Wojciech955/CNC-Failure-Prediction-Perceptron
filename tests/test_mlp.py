@@ -16,7 +16,7 @@ def test_train_step():
     y = (rng.rand(20) > 0.5).astype(int)
     model = MLP([3, 8, 1])
     y0 = model.forward(X)
-    loss0 = model.binary_cross_entropy(y0, y)
+    model.binary_cross_entropy(y0, y)
     model.backward(y0, y)
     model.step(lr=1e-3)
     y1 = model.forward(X)

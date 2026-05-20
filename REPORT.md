@@ -3,6 +3,7 @@
 This document will summarize methodology, experiments and conclusions for the predictive maintenance project.
 
 Planned sections:
+
 - Problem statement and dataset
 - Data preprocessing and feature engineering
 - Model implementation (MLP from scratch)
@@ -29,6 +30,7 @@ We implement a Multilayer Perceptron (MLP) from scratch using NumPy. Architectur
 ## 4. Experiments
 
 Baseline experiments:
+
 - Perceptron-like (single linear layer)
 - MLP with one hidden layer (64)
 - MLP with two hidden layers (128,64)
@@ -65,5 +67,3 @@ These numbers are illustrative; run the experiment on the real Kaggle dataset fo
 - Ensure `kaggle` CLI is configured if using the real dataset.
 - Run full grid sweep via `experiments/sweep.py` and collect results.
 - Polish REPORT.md with plots from `notebooks/` and final analysis.
-
-
