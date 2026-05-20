@@ -15,13 +15,11 @@ class Runner:
     def __init__(self, model: MLP) -> None:
         self.model = model
 
-    def fit(self, Xy_train: Tuple[np.ndarray, np.ndarray], Xy_val: Tuple[np.ndarray, np.ndarray], *, epochs: int = 20, batch_size: int = 64, lr: float = 1e-3, save_path: str | None = None, patience: int = 0) -> RunHistory:
+    def fit(self, Xy_train: Tuple[np.ndarray, np.ndarray], Xy_val: Tuple[np.ndarray, np.ndarray], *, epochs: int = 20, batch_size: int = 64, lr: float = 1e-3, save_path: str | None = None) -> RunHistory:
         X_train, y_train = Xy_train
         X_val, y_val = Xy_val
         n = X_train.shape[0]
         hist = RunHistory()
-        best_val_loss = float("inf")
-        no_improve = 0
         for epoch in range(1, epochs + 1):
             perm = np.random.permutation(n)
             X_shuf = X_train[perm]
@@ -36,21 +34,14 @@ class Runner:
                 self.model.step(lr=lr)
                 losses.append(loss)
             train_loss = float(np.mean(losses)) if losses else 0.0
+            # validation
             yv = self.model.predict_proba(X_val)
             val_loss = self.model.binary_cross_entropy(yv, y_val)
             hist.history["train_loss"].append(train_loss)
             hist.history["val_loss"].append(val_loss)
             print(f"Epoch {epoch}/{epochs} - train_loss: {train_loss:.4f} - val_loss: {val_loss:.4f}")
-            if val_loss < best_val_loss:
-                best_val_loss = val_loss
-                no_improve = 0
-                if save_path is not None:
-                    self.model.save(f"{save_path}_best.npz")
-            else:
-                no_improve += 1
-            if patience > 0 and no_improve >= patience:
-                print(f"Early stopping at epoch {epoch} (no improvement for {patience} epochs)")
-                break
+            if save_path is not None:
+                self.model.save(f"{save_path}_epoch{epoch}.npz")
         return hist
 
     def evaluate(self, X: np.ndarray, y: np.ndarray) -> Dict[str, Any]:

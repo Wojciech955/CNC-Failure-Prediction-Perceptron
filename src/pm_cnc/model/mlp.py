@@ -112,6 +112,7 @@ class MLP:
         import numpy as _np
 
         arr = _np.load(path)
+        keys = [k for k in arr.files if k.startswith("W_")]
         sizes = []
         # infer sizes from keys
         i = 0

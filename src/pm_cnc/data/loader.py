@@ -31,8 +31,7 @@ class DataLoader:
         if label_col not in df.columns:
             raise KeyError(f"Label column {label_col} not found")
         y = df[label_col].astype(int).to_numpy()
-        feature_cols = [c for c in df.columns if c != label_col and np.issubdtype(df[c].dtype, np.number)]
-        X = df[feature_cols].to_numpy(dtype=float)
+        X = df.drop(columns=[label_col]).to_numpy(dtype=float)
         return X, y
 
     @staticmethod
