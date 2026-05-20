@@ -1,0 +1,10 @@
+dataset: data/machine-predictive-maintenance-classification.csv
+model:
+  hidden_sizes: [64]
+  lr: 0.001
+  batch_size: 64
+  epochs: 20
+features:
+  scaler: standard
+  rolling_window: 5
+output: experiments/results/exp01

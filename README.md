@@ -1,21 +1,16 @@
-# Python Template
+# Predictive Maintenance for CNC machines
 
-[![python](https://img.shields.io/badge/Python-3.14-3776AB.svg?style=flat&logo=python&logoColor=white)](https://www.python.org)
-[![ruff](https://github.com/wnowicki/pytemp/workflows/Ruff/badge.svg)](https://github.com/wnowicki/pytemp/actions?query=branch%3Amain)
-[![pytest](https://github.com/wnowicki/pytemp/workflows/Pytest/badge.svg)](https://github.com/wnowicki/pytemp/actions?query=branch%3Amain)
-[![pylint](https://github.com/wnowicki/pytemp/workflows/Pylint/badge.svg)](https://github.com/wnowicki/pytemp/actions?query=branch%3Amain)
-[![markdown](https://github.com/wnowicki/pytemp/workflows/Markdown%20Lint/badge.svg)](https://github.com/wnowicki/pytemp/actions?query=branch%3Amain)
-[![License: GPLv3](https://img.shields.io/badge/License-MIT-blue.svg)](https://license.md/licenses/mit-license/)
+Project scaffold for a university assignment: MLP implemented from scratch (NumPy), data pipeline, experiments and reporting.
 
-## Test
+Quick start
+ - install dependencies: `pip install -r requirements.txt`
+ - download the Kaggle dataset and save CSV locally (see REPORT.md for link)
+ - run training (example):
 
-```shell
-uv run pytest
+```bash
+python -m scripts.cli train path/to/dataset.csv --epochs 10 --batch-size 64
 ```
 
-## Security
+If you use an `uv` runner that executes module scripts, you can run similarly with `uv run` pointed at `scripts.cli`.
 
-If you discover any security-related issues, please email [email](mailto:email) instead of using the issue tracker.
-
----
-Copyright (c) [year] [fullname]
+See REPORT.md and docs/ for detailed instructions and experiments.
